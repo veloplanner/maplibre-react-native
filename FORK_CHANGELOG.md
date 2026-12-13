@@ -26,6 +26,7 @@ carries its fixes too.
 ### Fixed
 
 - **ci** — pin Ktlint to 1.8.0 in the Review workflow
+  ([`08b7ecc`](https://github.com/veloplanner/maplibre-react-native/commit/08b7ecc3))
 
   The workflow installed the newest Ktlint from Homebrew. 2.0.0 (2026-12-07) reports
   `when-entry-bracing` on ten lines of upstream's `MLRNPackage.kt`, which the fork doesn't change.
