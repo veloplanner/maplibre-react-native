@@ -677,6 +677,11 @@ open class MLRNMapView(
         for (pressableSource in this.pressableSources) {
             val hitbox = pressableSource.hitbox ?: continue
 
+            // MapLibre takes an empty list of layers as no filter and answers from every layer
+            // in the style, so the source would report the basemap's features as its own.
+            val layerIDs = pressableSource.getLayerIDs()
+            if (layerIDs.isEmpty()) continue
+
             val pointWithHitbox =
                 RectF(
                     screenPoint.x - (hitbox.left * displayDensity),
@@ -686,7 +691,7 @@ open class MLRNMapView(
                 )
 
             val features =
-                mapLibreMap!!.queryRenderedFeatures(pointWithHitbox, *pressableSource.getLayerIDs())
+                mapLibreMap!!.queryRenderedFeatures(pointWithHitbox, *layerIDs)
             if (features.isNotEmpty()) {
                 hits[pressableSource.getID()] = features
                 hitPressableSources.add(pressableSource)

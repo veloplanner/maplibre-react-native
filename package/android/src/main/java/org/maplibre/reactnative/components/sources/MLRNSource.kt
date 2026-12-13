@@ -110,9 +110,9 @@ abstract class MLRNSource<T : Source?>(
                 layer.removeFromMap(mapView)
             }
         }
-        if (mQueuedLayers != null) {
-            mQueuedLayers!!.clear()
-        }
+        // Layers still queued stay queued: a style change before the first style has loaded
+        // removes the source and adds it again, and addToMap can only add what's queued.
+        // Cleared here, the source kept no layers for the rest of the map's life.
         if (mMap != null && source != null && mMap!!.style != null) {
             try {
                 mMap!!.style!!.removeSource(source!!)

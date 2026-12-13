@@ -16,6 +16,32 @@ entry when the next `main` sync brings the change back.
 Section headings are the release tag verbatim — `.github/workflows/veloplanner-release.yml`
 extracts the matching section as the GitHub release notes.
 
+## v11.5.1-veloplanner.4
+
+_2026-12-13 · base: upstream v11.5.1_
+
+### Fixed
+
+- **android** — keep a source's layers when the style changes before the first one has loaded
+
+  `setReactMapStyle` removes every source and adds it again once the new style loads.
+  `MLRNSource.removeFromMap` cleared `mQueuedLayers`, the layers still waiting for a style, so a
+  `mapStyle` change while the first style was loading left each source without layers for the rest
+  of the map's life: nothing it draws showed up. They stay queued now, and `addToMap` adds them.
+
+  _Upstream: not submitted._
+
+- **android** — a source without layers takes no presses
+
+  `onMapClick` passed the source's layer ids to `queryRenderedFeatures`, and MapLibre Native reads
+  an empty list as no filter: it answers from every layer in the style. A source with `onPress` and
+  no layers, as above, reported the basemap's features as its own (Sentry
+  `VELOPLANNER_MOBILE-SH`, and the crash `VELOPLANNER_MOBILE-B4` when the app put a marker at a
+  polygon's coordinates). Such a source is skipped, as iOS already does in effect: an empty set of
+  layers matches nothing there.
+
+  _Upstream: not submitted._
+
 ## v11.5.1-veloplanner.3
 
 _2026-11-12 · base: upstream v11.5.1_
