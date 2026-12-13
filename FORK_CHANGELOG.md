@@ -23,6 +23,7 @@ _2026-12-13 · base: upstream v11.5.1_
 ### Fixed
 
 - **android** — keep a source's layers when the style changes before the first one has loaded
+  ([`fd19349`](https://github.com/veloplanner/maplibre-react-native/commit/fd19349f))
 
   `setReactMapStyle` removes every source and adds it again once the new style loads.
   `MLRNSource.removeFromMap` cleared `mQueuedLayers`, the layers still waiting for a style, so a
@@ -32,6 +33,7 @@ _2026-12-13 · base: upstream v11.5.1_
   _Upstream: not submitted._
 
 - **android** — a source without layers takes no presses
+  ([`fd19349`](https://github.com/veloplanner/maplibre-react-native/commit/fd19349f))
 
   `onMapClick` passed the source's layer ids to `queryRenderedFeatures`, and MapLibre Native reads
   an empty list as no filter: it answers from every layer in the style. A source with `onPress` and
