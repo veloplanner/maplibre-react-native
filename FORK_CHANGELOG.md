@@ -16,6 +16,23 @@ entry when the next `main` sync brings the change back.
 Section headings are the release tag verbatim — `.github/workflows/veloplanner-release.yml`
 extracts the matching section as the GitHub release notes.
 
+## v11.5.1-veloplanner.5
+
+_2026-12-13 · base: upstream v11.5.1_
+
+`v11.5.1-veloplanner.4` was tagged but never released: its run failed on Ktlint. This release
+carries its fixes too.
+
+### Fixed
+
+- **ci** — pin Ktlint to 1.8.0 in the Review workflow
+
+  The workflow installed the newest Ktlint from Homebrew. 2.0.0 (2026-12-07) reports
+  `when-entry-bracing` on ten lines of upstream's `MLRNPackage.kt`, which the fork doesn't change.
+  Drop the pin once upstream's code passes 2.0.0.
+
+  _Upstream: not submitted._
+
 ## v11.5.1-veloplanner.4
 
 _2026-12-13 · base: upstream v11.5.1_

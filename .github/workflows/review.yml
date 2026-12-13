@@ -52,15 +52,18 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
-      - name: Setup Homebrew
-        id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@main
-
+      # Pinned: Homebrew installs the newest Ktlint, and 2.0.0's new rules failed a
+      # release on code nobody had touched.
       - name: Lint with Ktlint
         working-directory: ./package
+        env:
+          KTLINT_VERSION: 1.8.0
+          KTLINT_SHA256: a3fd620207d5c40da6ca789b95e7f823c54e854b7fade7f613e91096a3706d75
         run: |
-          brew install ktlint
-          ktlint "android/src/**/*.kt"
+          curl -sSLf -o "$RUNNER_TEMP/ktlint" "https://github.com/ktlint/ktlint/releases/download/$KTLINT_VERSION/ktlint"
+          echo "$KTLINT_SHA256  $RUNNER_TEMP/ktlint" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/ktlint"
+          "$RUNNER_TEMP/ktlint" "android/src/**/*.kt"
 
   test:
     name: Test
